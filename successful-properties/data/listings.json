@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T11:15:07.326Z",
+  "updated": "2026-12-04T07:43:34.532Z",
   "listings": [
     {
       "id": 2565701644,
@@ -218,26 +218,6 @@
       "photos": [],
       "lat": 38.7483819,
       "lng": -90.269577,
-      "petsAllowed": false,
-      "applyUrl": null
-    },
-    {
-      "id": 5526192135,
-      "address": "26 Lewis Pl",
-      "city": "Saint Louis",
-      "state": "MO",
-      "zip": "63113",
-      "rent": 2250,
-      "deposit": 2250,
-      "beds": 5,
-      "baths": 2.5,
-      "sqft": 3006,
-      "type": "House",
-      "available": null,
-      "description": "Welcome to this beautiful and elegant 5-bedroom home, offering plenty of space, comfort, and style for the whole family. The home features spacious bedrooms, ceiling fans for added comfort and air circulation, and a basement providing extra space for storage, recreation, or additional living needs.\r\n\r\nEnjoy the inviting interior and comfortable living spaces, perfect for family gatherings, entertaining guests, or simply relaxing at home. With five bedrooms and plenty of room to enjoy, this property is an excellent choice for anyone looking for space and convenience.\r\nDon't miss out! Contact our STL leasing agent for more details about this listing. Jonna @ 636 395-1484 / email; Jonna@legacyinvest.net.",
-      "photos": [],
-      "lat": 38.6543877,
-      "lng": -90.2532528,
       "petsAllowed": false,
       "applyUrl": null
     }
