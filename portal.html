@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor Portal | Legacy Invest</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F5E;--navy2:#24407e;--gold:#C8A217;--steel:#5A6E8C;--ink:#1d2433;--mute:#6b7689;--line:#e3e7ee;--bg:#f5f6f9;--card:#fff;--ok:#2E7D5B;--warn:#B9822F;--bad:#9B2C1F;--r:12px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif;font-size:16px;color:var(--ink);background:var(--bg);line-height:1.45}
+h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--navy);margin:0;line-height:1.2}
+h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}
+a{color:var(--navy2)}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;text-decoration:none;font-weight:700;font-size:15px}
+.btn:hover{background:var(--navy2)}.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--navy)}.btn.ghost:hover{background:#eef1f7}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1b1b}
+.btn.sm{padding:6px 12px;font-size:14px}
+.muted{color:var(--mute)}.small{font-size:14px}
+/* sign in */
+.signin{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--navy) 0%,#132245 60%,#0e1a36 100%)}
+.signin .box{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.signin img{height:44px;margin-bottom:18px}
+.signin p{margin:10px 0 18px}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:14px;font-weight:700;color:var(--steel);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #cfd6e2;border-radius:8px;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.code{letter-spacing:8px;font-size:24px;text-align:center}
+.msg{font-size:14px;margin-top:10px;min-height:20px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+/* app */
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+header.top img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+header.top .who{margin-left:auto;font-size:14px;opacity:.9;text-align:right}
+header.top .who a{color:#fff;opacity:.8;margin-left:10px;cursor:pointer;text-decoration:underline}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:4}
+nav.tabs .in{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:13px 12px;color:var(--steel);font-weight:700;cursor:pointer;white-space:nowrap;font-size:15px}
+nav.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
+nav.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:999px;background:#eef1f7;color:var(--navy);font-size:12px}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.testbar{background:#FFF8E1;border:1px solid var(--gold);color:#5c4a00;border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat .v{font-family:Lora,Georgia,serif;font-size:28px;color:var(--navy);font-weight:700}
+.stat .l{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sec{margin:26px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec .muted{font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:#eef1f7;color:var(--navy)}
+.pill.ok{background:#e3f2ea;color:var(--ok)}.pill.warn{background:#fbf0dc;color:var(--warn)}.pill.bad{background:#f8e4e1;color:var(--bad)}.pill.gold{background:#f8f0cf;color:#6b5600}
+/* deal tracker */
+.deal{display:grid;grid-template-columns:200px 1fr;gap:18px}
+@media(max-width:700px){.deal{grid-template-columns:1fr}}
+.deal .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#dfe4ec}
+.track{display:flex;gap:4px;margin:12px 0 6px}
+.track i{flex:1;height:8px;border-radius:4px;background:#e3e7ee}
+.track i.done{background:var(--navy)}.track i.now{background:var(--gold)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--steel);margin:8px 0}
+.facts b{color:var(--ink)}
+.need{background:#fbf0dc;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.need ul{margin:6px 0 0;padding-left:18px}
+.upd{border-left:3px solid var(--gold);padding:6px 12px;margin-top:10px;font-size:14px;background:#fbfaf4}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);font-weight:700}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.num{text-align:right;white-space:nowrap}
+/* listings */
+.lst img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#dfe4ec}
+.lst .p{font-family:Lora,Georgia,serif;font-size:22px;color:var(--navy);font-weight:700;margin-top:10px}
+.lst .why{font-size:13px;color:var(--ok);margin-top:4px}
+.empty{text-align:center;padding:36px 18px;color:var(--mute)}
+.contact{display:flex;gap:14px;align-items:center}
+.contact img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(14,26,54,.55)}
+dialog .in{padding:22px}
+.loading{padding:60px 0;text-align:center;color:var(--mute)}
+.spin{width:28px;height:28px;border:3px solid #dfe4ec;border-top-color:var(--navy);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 12px}
+@keyframes s{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<section class="signin" id="signin">
+  <div class="box">
+    <img src="assets/legacy-invest-logo.jpg" alt="Legacy Invest">
+    <h1>Investor Portal</h1>
+    <p class="muted">Track your deals, properties, insurance and documents in one place.</p>
+    <form id="fEmail">
+      <label class="field"><span>Email you use with Legacy Invest</span><input id="email" type="email" autocomplete="email" required></label>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Email me a sign-in code</button>
+    </form>
+    <form id="fCode" class="hidden">
+      <label class="field"><span>6-digit code</span><input id="code" class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Sign in</button>
+      <p class="small" style="margin:12px 0 0"><a href="#" id="back">Use a different email</a> · <a href="#" id="resend">Send a new code</a></p>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header class="top"><div class="in">
+    <img src="assets/legacy-invest-logo.jpg" alt="Legacy Invest">
+    <div style="font-family:Lora,Georgia,serif;font-size:18px">Investor Portal</div>
+    <div class="who"><span id="whoName"></span><a id="signout">Sign out</a></div>
+  </div></header>
+  <nav class="tabs" aria-label="Portal sections"><div class="in" role="tablist" id="tabs"></div></nav>
+  <main id="main"><div class="loading"><div class="spin"></div>Loading your portfolio…</div></main>
+</div>
+
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+
+<script>
+(function () {
+  var API = 'https://legacyinvest.app.n8n.cloud/webhook/investor-portal';
+  var UP = 'https://legacyinvest.app.n8n.cloud/webhook/investor-portal-upload';
+  var LISTINGS = 'https://legacyinvest.app.n8n.cloud/webhook/legacy-invest-properties-v2';
+  var MARKET = 'https://marketplace.legacyinvest.net/?property=';
+  var GOOSE = 'https://quotes.goosehead.com/?id=005PW00000LktgZYAR&g=true';
+  var CAL = {
+    intro: ['Investor intro call', 'https://calendly.com/taylor-fyq/investor-intro-call', 'New to Legacy, or looking for your next property.'],
+    tour: ['Property video tour', 'https://calendly.com/taylor-fyq/property-video-tour', 'A live walkthrough of a listing.'],
+    preclose: ['Pre-closing call', 'https://calendly.com/taylor-fyq/pre-closing-call', 'For a property you have under contract.'],
+    insurance: ['Insurance review', 'https://calendly.com/taylor-fyq/insurance-review', 'Compare your coverage and price across carriers.']
+  };
+  var KEY = 'li-investor-portal';
+  var S = { token: '', email: '', data: null, listings: null, tab: 'overview' };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); S.token = saved.token || ''; S.email = saved.email || ''; } catch (e) {}
+  function store() { try { localStorage.setItem(KEY, JSON.stringify({ token: S.token, email: S.email })); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { n = Number(n) || 0; return n ? '$' + Math.round(n).toLocaleString('en-US') : '—'; }
+  function d(s) { if (!s) return '—'; var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[2] + '/' + m[3] + '/' + m[1] : String(s); }
+  function daysTo(s) { if (!s) return null; var t = new Date(String(s).slice(0, 10) + 'T12:00:00'); return Math.round((t - new Date()) / 864e5); }
+  function street(a) { return String(a || '').split(',')[0]; }
+  function call(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function calUrl(k, extra) {
+    var me = (S.data && S.data.me) || {};
+    var u = CAL[k][1] + '?name=' + encodeURIComponent(me.name || '') + '&email=' + encodeURIComponent(me.email || S.email) + '&utm_source=investor-portal&utm_medium=portal';
+    return u + (extra ? '&a1=' + encodeURIComponent(extra) : '');
+  }
+
+  /* ---------- sign in ---------- */
+  function msg(t, kind) { var m = $('msg'); m.textContent = t || ''; m.className = 'msg ' + (kind || ''); }
+  $('fEmail').addEventListener('submit', function (e) {
+    e.preventDefault(); S.email = $('email').value.trim().toLowerCase(); msg('Sending…');
+    call({ action: 'send', email: S.email }).then(function () {
+      $('fEmail').classList.add('hidden'); $('fCode').classList.remove('hidden'); $('code').focus();
+      msg('If that email is on file, a code is on its way. It works for 10 minutes.', 'ok');
+    }).catch(function () { msg('Something went wrong. Please try again.', 'bad'); });
+  });
+  $('fCode').addEventListener('submit', function (e) {
+    e.preventDefault(); msg('Checking…');
+    call({ action: 'verify', email: S.email, code: $('code').value.trim() }).then(function (r) {
+      if (!r.ok) { msg(r.error || 'That code didn\'t work.', 'bad'); return; }
+      S.token = r.token; store(); msg(''); start();
+    }).catch(function () { msg('Something went wrong. Please try again.', 'bad'); });
+  });
+  $('back').addEventListener('click', function (e) { e.preventDefault(); $('fCode').classList.add('hidden'); $('fEmail').classList.remove('hidden'); msg(''); });
+  $('resend').addEventListener('click', function (e) { e.preventDefault(); $('fEmail').dispatchEvent(new Event('submit')); });
+  $('signout').addEventListener('click', function () { S.token = ''; S.data = null; store(); $('app').classList.add('hidden'); $('signin').classList.remove('hidden'); });
+
+  function start() {
+    $('signin').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('main').innerHTML = '<div class="loading"><div class="spin"></div>Loading your portfolio…</div>';
+    call({ action: 'data', token: S.token }).then(function (r) {
+      if (!r.ok) { if (/sign in|expired|token/i.test(r.error || '')) { $('signout').click(); msg('Please sign in again.', 'bad'); return; } $('main').innerHTML = '<div class="card empty">' + esc(r.error) + '</div>'; return; }
+      S.data = r; $('whoName').textContent = r.me.name || r.me.email; render();
+      loadListings();
+    }).catch(function () { $('main').innerHTML = '<div class="card empty">We couldn\'t load your portal. Please refresh in a minute.</div>'; });
+  }
+  function loadListings() {
+    fetch(LISTINGS).then(function (r) { return r.json(); }).then(function (j) {
+      S.listings = (j.value || []).map(function (x) { var f = x.fields || {}; return { id: x.id, f: f, photo: (x.photos || [])[0] || '' }; })
+        .filter(function (x) { return /available|coming/i.test(x.f.Status || ''); });
+      if (S.tab === 'listings' || S.tab === 'overview') render(); else renderTabs();
+    }).catch(function () { S.listings = []; });
+  }
+
+  /* ---------- buy box matching ---------- */
+  function n(v) { var x = parseFloat(String(v == null ? '' : v).replace(/[$,%]/g, '')); return isFinite(x) ? x : 0; }
+  function score(x) {
+    var bb = S.data.buybox || {}, f = x.f, s = 0, why = [];
+    var price = n(f.Price1), rent = n(f.Rent), beds = n(f.Beds), yld = price && rent ? rent * 1200 / price : 0;
+    var mem = /TN/i.test(f.State || '') || /memphis/i.test(f.City || '');
+    var mk = String(bb['BB Markets'] || '').toLowerCase();
+    if (mk) { if ((mem && /memphis/.test(mk)) || (!mem && /louis/.test(mk))) { s += 2; why.push(mem ? 'Memphis' : 'St. Louis'); } else s -= 3; }
+    var lo = n(bb['BB Price Min']), hi = n(bb['BB Price Max']);
+    if (price && (lo || hi)) { if ((!lo || price >= lo) && (!hi || price <= hi)) { s += 2; why.push('in your price range'); } else s -= 2; }
+    if (n(bb['BB Beds']) && beds) { if (beds >= n(bb['BB Beds'])) { s += 1; why.push(beds + ' beds'); } else s -= 1; }
+    if (n(bb['BB Yield']) && yld) { if (yld >= n(bb['BB Yield'])) { s += 1; why.push(yld.toFixed(1) + '% gross yield'); } else s -= 1; }
+    return { s: s, why: why, yld: yld };
+  }
+
+  /* ---------- tabs ---------- */
+  var TABS = [['overview', 'Overview'], ['deals', 'Deals in progress'], ['owned', 'My properties'], ['insurance', 'Insurance'], ['docs', 'Documents & reports'], ['listings', 'Listings for you'], ['buybox', 'My buy box'], ['help', 'Book a call']];
+  function counts() {
+    var p = S.data.properties || [];
+    return { deals: p.filter(function (x) { return x.status !== 'owned'; }).length, owned: p.filter(function (x) { return x.status === 'owned'; }).length,
+      insurance: p.reduce(function (a, x) { return a + (x.policies || []).length; }, 0), docs: (S.data.documents || []).length + p.reduce(function (a, x) { return a + (x.docs || []).length; }, 0),
+      listings: S.listings ? S.listings.length : '' };
+  }
+  function renderTabs() {
+    var c = counts();
+    $('tabs').innerHTML = TABS.map(function (t) {
+      var k = c[t[0]]; return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + (k !== undefined && k !== '' ? '<span class="n">' + k + '</span>' : '') + '</button>';
+    }).join('');
+  }
+  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b) return; S.tab = b.dataset.tab; render(); window.scrollTo(0, 0); });
+
+  function render() {
+    renderTabs();
+    var v = { overview: vOverview, deals: vDeals, owned: vOwned, insurance: vInsurance, docs: vDocs, listings: vListings, buybox: vBuyBox, help: vHelp }[S.tab] || vOverview;
+    $('main').innerHTML = (S.data.test ? '<div class="testbar"><b>Test mode.</b> Requests and uploads go to Taylor as tests; nothing changes your records yet.</div>' : '') + v();
+  }
+
+  function vOverview() {
+    var D = S.data, t = D.totals, p = D.properties;
+    var expiring = []; p.forEach(function (x) { (x.policies || []).slice(0, 1).forEach(function (pl) { var dd = daysTo(pl.expiration); if (dd !== null && dd <= 45) expiring.push([x, pl, dd]); }); });
+    var needs = p.filter(function (x) { return (x.need || []).length; });
+    var h = '<h1>Welcome back' + (D.me.first ? ', ' + esc(D.me.first) : '') + '</h1>' +
+      '<div class="grid g4" style="margin-top:18px">' +
+      stat(t.doors, 'Properties owned') + stat(money(t.invested), 'Total purchase price') + stat(money(t.rent), 'Monthly rent (advertised)') + stat(t.inProgress, 'Deals in progress') + '</div>';
+    if (needs.length || expiring.length) {
+      h += '<div class="sec"><h2>Needs your attention</h2></div><div class="grid">';
+      needs.forEach(function (x) { h += '<div class="card"><b>' + esc(street(x.address)) + '</b> <span class="pill gold">' + esc(x.stageLabel) + '</span><div class="need">We still need:<ul>' + x.need.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div><div class="acts">' + (x.need.some(function (s) { return /insurance/i.test(s); }) ? '<button class="btn sm gold" data-act="quote" data-prop="' + esc(x.id) + '">Get an insurance quote</button>' : '') + '<button class="btn sm ghost" data-act="upload" data-prop="' + esc(x.id) + '">Upload a document</button><button class="btn sm ghost" data-act="ask" data-prop="' + esc(x.id) + '">Send us a message</button></div></div>'; });
+      expiring.forEach(function (e) { h += '<div class="card"><b>' + esc(street(e[0].address)) + '</b> <span class="pill ' + (e[2] < 0 ? 'bad' : 'warn') + '">' + (e[2] < 0 ? 'Insurance expired ' + d(e[1].expiration) : 'Insurance renews ' + d(e[1].expiration)) + '</span><p class="small muted" style="margin:8px 0 0">' + esc(e[1].carrier) + ' · ' + money(e[1].premium) + '/yr. Want us to shop it before it renews?</p><div class="acts"><button class="btn sm gold" data-act="quote" data-prop="' + esc(e[0].id) + '">Shop my renewal</button></div></div>'; });
+      h += '</div>';
+    }
+    var deals = p.filter(function (x) { return x.status !== 'owned'; });
+    if (deals.length) h += '<div class="sec"><h2>Deals in progress</h2><a href="#" data-goto="deals" class="small">See all</a></div><div class="grid">' + deals.slice(0, 3).map(dealCard).join('') + '</div>';
+    var top = topListings(3);
+    if (top.length) h += '<div class="sec"><h2>Listings that fit your buy box</h2><a href="#" data-goto="listings" class="small">See all</a></div><div class="grid g3">' + top.map(listingCard).join('') + '</div>';
+    if (!p.length) h += '<div class="card empty" style="margin-top:18px"><h3>No properties yet</h3><p>When you reserve a property, you\'ll follow it here from contract to closing.</p><a class="btn" href="https://marketplace.legacyinvest.net/">Browse the marketplace</a></div>';
+    return h;
+  }
+  function stat(v, l) { return '<div class="card stat"><div class="v">' + esc(v) + '</div><div class="l">' + esc(l) + '</div></div>'; }
+
+  function dealCard(x) {
+    var track = x.stages.slice(0, 7).map(function (s, i) { return '<i class="' + (i < x.stageIndex ? 'done' : i === x.stageIndex ? 'now' : '') + '" title="' + esc(s) + '"></i>'; }).join('');
+    var dl = daysTo(x.closing);
+    return '<div class="card deal">' + (x.photo ? '<img class="ph" src="' + esc(x.photo) + '" alt="">' : '<div class="ph"></div>') + '<div>' +
+      '<h3>' + esc(x.address) + '</h3><div class="track" aria-label="Progress: ' + esc(x.stageLabel) + '">' + track + '</div>' +
+      '<div class="small"><b>' + esc(x.stageLabel) + '</b> · step ' + (x.stageIndex + 1) + ' of 7</div>' +
+      '<div class="facts">' + (x.closing ? '<span>Closing <b>' + d(x.closing) + '</b>' + (dl !== null && dl >= 0 ? ' (' + dl + ' days)' : '') + '</span>' : '') + '<span>Price <b>' + money(x.price) + '</b></span><span>Rent <b>' + money(x.rent) + '</b></span>' + (x.beds ? '<span><b>' + esc(x.beds) + '</b> bd / <b>' + esc(x.baths) + '</b> ba</span>' : '') + (x.lender ? '<span>Lender <b>' + esc(x.lender) + '</b></span>' : '') + '</div>' +
+      (x.update ? '<div class="upd"><b>Latest update:</b> ' + esc(x.update) + '</div>' : '') +
+      ((x.need || []).length ? '<div class="need">We still need:<ul>' + x.need.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="acts">' + (x.docRoom ? '<a class="btn sm" href="' + esc(x.docRoom) + '" target="_blank" rel="noopener">Open your document room</a>' : '') +
+      '<a class="btn sm ghost" href="' + calUrl('preclose', x.address) + '" target="_blank" rel="noopener">Book a pre-closing call</a>' +
+      (!(x.policies || []).length ? '<button class="btn sm gold" data-act="quote" data-prop="' + esc(x.id) + '">Get an insurance quote</button>' : '') +
+      '<button class="btn sm ghost" data-act="upload" data-prop="' + esc(x.id) + '">Upload</button><button class="btn sm ghost" data-act="ask" data-prop="' + esc(x.id) + '">Ask a question</button></div>' +
+      ((x.docs || []).length ? '<div class="small" style="margin-top:10px">' + x.docs.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.kind + ': ' + f.name) + '</a>'; }).join('<br>') + '</div>' : '') +
+      '</div></div>';
+  }
+  function vDeals() {
+    var deals = S.data.properties.filter(function (x) { return x.status !== 'owned'; });
+    return '<div class="sec"><h1>Deals in progress</h1><span class="muted">From signed contract to closing</span></div>' + (deals.length ? '<div class="grid">' + deals.map(dealCard).join('') + '</div>' : '<div class="card empty">No deals in progress right now. <a href="#" data-goto="listings">See listings that fit your buy box</a>.</div>');
+  }
+
+  function vOwned() {
+    var o = S.data.properties.filter(function (x) { return x.status === 'owned'; });
+    if (!o.length) return '<div class="sec"><h1>My properties</h1></div><div class="card empty">Properties you\'ve closed on with us will show here.</div>';
+    var rows = o.map(function (x) {
+      var pl = (x.policies || [])[0], dd = pl ? daysTo(pl.expiration) : null;
+      return '<tr><td><b>' + esc(street(x.address)) + '</b><div class="small muted">' + esc(x.address.split(',').slice(1).join(',')) + '</div></td><td>' + d(x.closing) + '</td><td class="num">' + money(x.price) + '</td><td class="num">' + money(x.rent) + '</td><td>' + esc(x.beds ? x.beds + ' / ' + x.baths : '—') + '</td><td>' + esc(x.vacancy || '—') + '</td><td>' + esc((x.pm || '').replace('Legacy Invest ', '') || '—') + '</td><td>' + (pl ? '<span class="pill ' + (dd !== null && dd < 0 ? 'bad' : dd !== null && dd <= 45 ? 'warn' : 'ok') + '">' + esc(pl.carrier || 'On file') + ' · ' + d(pl.expiration) + '</span>' : '<button class="btn sm gold" data-act="quote" data-prop="' + esc(x.id) + '">Get a quote</button>') + '</td><td>' + ((x.docs || []).length ? '<a href="#" data-goto="docs">' + x.docs.length + ' file' + (x.docs.length > 1 ? 's' : '') + '</a>' : '—') + '</td></tr>';
+    }).join('');
+    var t = S.data.totals;
+    return '<div class="sec"><h1>My properties</h1><span class="muted">' + o.length + ' propert' + (o.length > 1 ? 'ies' : 'y') + ' · ' + money(t.invested) + ' purchased · ' + money(t.rent) + '/mo advertised rent</span></div>' +
+      '<div class="card tw"><table class="tbl"><thead><tr><th>Property</th><th>Closed</th><th class="num">Price</th><th class="num">Rent</th><th>Bd / Ba</th><th>Occupancy</th><th>Managed by</th><th>Insurance</th><th>Files</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="small muted">Monthly owner statements are in <a href="#" data-goto="docs">Documents &amp; reports</a>. Questions about rent, repairs or a tenant? <a href="#" data-act="ask">Send us a message</a>.</p>';
+  }
+
+  function vInsurance() {
+    var p = S.data.properties, rows = [], none = [];
+    p.forEach(function (x) { if ((x.policies || []).length) x.policies.forEach(function (pl, i) { rows.push([x, pl, i]); }); else none.push(x); });
+    var prem = rows.filter(function (r) { return r[2] === 0; }).reduce(function (a, r) { return a + (r[1].premium || 0); }, 0);
+    var h = '<div class="sec"><h1>Insurance</h1><span class="muted">Policies on file for your properties</span></div>' +
+      '<div class="grid g3">' + stat(rows.filter(function (r) { return r[2] === 0; }).length, 'Properties insured') + stat(money(prem), 'Annual premium on file') + stat(none.length, 'Without a policy on file') + '</div>';
+    if (rows.length) h += '<div class="card tw" style="margin-top:16px"><table class="tbl"><thead><tr><th>Property</th><th>Carrier &amp; policy</th><th>Term</th><th class="num">Premium</th><th class="num">Dwelling</th><th>Named insured</th><th></th></tr></thead><tbody>' +
+      rows.map(function (r) { var x = r[0], pl = r[1], dd = daysTo(pl.expiration);
+        return '<tr' + (r[2] ? ' class="muted"' : '') + '><td><b>' + esc(street(x.address)) + '</b>' + (r[2] ? '<div class="small">Prior policy</div>' : '') + '</td><td>' + esc(pl.carrier) + '<div class="small muted">' + esc(pl.policy) + '</div></td><td>' + d(pl.effective) + ' – ' + d(pl.expiration) + (r[2] === 0 && dd !== null && dd <= 45 ? '<div><span class="pill ' + (dd < 0 ? 'bad' : 'warn') + '">' + (dd < 0 ? 'Expired' : 'Renews in ' + dd + ' days') + '</span></div>' : '') + '</td><td class="num">' + money(pl.premium) + '</td><td class="num">' + money(pl.coverage) + '</td><td class="small">' + esc(pl.insured) + (pl.mortgagee ? '<div class="muted">Mortgagee: ' + esc(pl.mortgagee) + '</div>' : '') + '</td><td>' + (pl.file ? '<a class="btn sm ghost" href="' + esc(pl.file) + '" target="_blank" rel="noopener">View</a>' : '') + (r[2] === 0 ? ' <button class="btn sm ghost" data-act="quote" data-prop="' + esc(x.id) + '">Re-shop</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (none.length) h += '<div class="sec"><h2>No policy on file</h2><span class="muted">Send us your declarations page, or let us quote it</span></div><div class="grid g2">' + none.map(function (x) { return '<div class="card"><b>' + esc(x.address) + '</b><div class="acts"><button class="btn sm gold" data-act="quote" data-prop="' + esc(x.id) + '">Get a quote</button><button class="btn sm ghost" data-act="upload" data-prop="' + esc(x.id) + '" data-label="Insurance policy">Upload my policy</button></div></div>'; }).join('') + '</div>';
+    h += '<div class="card" style="margin-top:18px"><h3>Shop your insurance with us</h3><p class="small">Our Goosehead agency compares rental dwelling policies across multiple carriers. Fill in the quote form or book a 15-minute review.</p><div class="acts"><a class="btn gold" href="' + GOOSE + '" target="_blank" rel="noopener">Start a quote</a><a class="btn ghost" href="' + calUrl('insurance') + '" target="_blank" rel="noopener">Book an insurance review</a></div></div>';
+    return h;
+  }
+
+  function vDocs() {
+    var p = S.data.properties, g = S.data.documents || [];
+    var h = '<div class="sec"><h1>Documents &amp; reports</h1><div style="margin-left:auto"><button class="btn sm" data-act="upload">Upload a document</button></div></div>';
+    var reports = g.filter(function (x) { return x.kind === 'Report'; }), ups = g.filter(function (x) { return x.kind !== 'Report'; });
+    h += '<div class="sec"><h2>Owner reports</h2></div>' + (reports.length ? fileTable(reports) : '<div class="card empty small">Monthly owner reports will appear here once property management starts sending them.</div>');
+    var byProp = p.filter(function (x) { return (x.docs || []).length || x.docRoom; });
+    h += '<div class="sec"><h2>By property</h2><span class="muted">Inspections, insurance and closing documents</span></div>';
+    h += byProp.length ? byProp.map(function (x) { return '<div class="card" style="margin-bottom:12px"><h3>' + esc(x.address) + '</h3>' + (x.docRoom ? '<p class="small"><a href="' + esc(x.docRoom) + '" target="_blank" rel="noopener">Contract &amp; closing documents (document room)</a></p>' : '') + ((x.docs || []).length ? fileTable(x.docs, true) : '') + '</div>'; }).join('') : '<div class="card empty small">No property documents yet.</div>';
+    h += '<div class="sec"><h2>Your uploads</h2></div>' + (ups.length ? fileTable(ups) : '<div class="card empty small">Nothing uploaded yet.</div>');
+    return h;
+  }
+  function fileTable(list, bare) {
+    var t = '<table class="tbl"><thead><tr><th>Document</th><th>Type</th><th>Date</th></tr></thead><tbody>' + list.map(function (f) { return '<tr><td><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a></td><td>' + esc(f.kind) + '</td><td>' + d(f.date) + '</td></tr>'; }).join('') + '</tbody></table>';
+    return bare ? '<div class="tw">' + t + '</div>' : '<div class="card tw">' + t + '</div>';
+  }
+
+  function topListings(k) {
+    if (!S.listings) return [];
+    var hasBox = Object.keys(S.data.buybox || {}).length;
+    return S.listings.map(function (x) { x.m = score(x); return x; }).filter(function (x) { return !hasBox || x.m.s >= 2; }).sort(function (a, b) { return b.m.s - a.m.s; }).slice(0, k || 99);
+  }
+  function listingCard(x) {
+    var f = x.f, price = n(f.Price1), rent = n(f.Rent);
+    var soon = /coming/i.test(f.Status || '');
+    return '<div class="card lst">' + (x.photo ? '<img src="' + esc(x.photo) + '" alt="" loading="lazy">' : '<img alt="">') +
+      '<div class="p">' + money(price) + ' ' + (soon ? '<span class="pill gold" style="font-family:inherit;font-size:12px;vertical-align:middle">Coming soon</span>' : '') + '</div>' +
+      '<div><b>' + esc(f.Address || f.Title) + '</b>, ' + esc(f.City || '') + '</div>' +
+      '<div class="facts"><span><b>' + esc(f.Beds || '—') + '</b> bd</span><span><b>' + esc(f.Baths || '—') + '</b> ba</span><span>Rent <b>' + money(rent) + '</b></span>' + (x.m && x.m.yld ? '<span><b>' + x.m.yld.toFixed(1) + '%</b> gross</span>' : '') + '</div>' +
+      (x.m && x.m.why.length ? '<div class="why">Fits: ' + esc(x.m.why.join(', ')) + '</div>' : '') +
+      '<div class="acts"><a class="btn sm" href="' + MARKET + encodeURIComponent(x.id) + '" target="_blank" rel="noopener">View &amp; proforma</a><a class="btn sm ghost" href="' + calUrl('tour', f.Title || f.Address) + '" target="_blank" rel="noopener">Book a tour</a><button class="btn sm ghost" data-act="interested" data-listing="' + esc((f.Title || f.Address) + ' (' + money(price) + ')') + '">I\'m interested</button></div></div>';
+  }
+  function vListings() {
+    if (!S.listings) return '<div class="loading"><div class="spin"></div>Loading listings…</div>';
+    var list = topListings(), hasBox = Object.keys(S.data.buybox || {}).length;
+    var h = '<div class="sec"><h1>Listings for you</h1><span class="muted">' + (hasBox ? 'Matched to your buy box' : 'All available listings. Set your buy box to see the best fits first.') + '</span><a href="#" data-goto="buybox" class="small">Edit buy box</a></div>';
+    if (!list.length) h += '<div class="card empty">Nothing on the market fits your buy box right now. We\'ll email you when something does. <a href="https://marketplace.legacyinvest.net/">See every listing</a>.</div>';
+    return h + '<div class="grid g3">' + list.map(listingCard).join('') + '</div>';
+  }
+
+  var BB = [['BB Markets', 'Markets', 'select', ['St. Louis', 'Memphis', 'St. Louis, Memphis']], ['BB Price Min', 'Price from', 'number'], ['BB Price Max', 'Price to', 'number'], ['BB Beds', 'Minimum bedrooms', 'select', ['2', '3', '4']], ['BB Yield', 'Minimum gross yield (%)', 'number'], ['BB Financing', 'How you\'ll buy', 'select', ['Cash', 'Loan', 'Cash or loan']], ['BB Doors Wanted', 'How many properties are you looking to buy?', 'select', ['1', '2–3', '4–10', '10+']], ['BB Timeline', 'Timeline', 'select', ['Ready now', '1–3 months', '3–6 months', 'Just looking']], ['BB Notes From Investor', 'Anything else we should know?', 'textarea']];
+  function vBuyBox() {
+    var bb = S.data.buybox || {};
+    return '<div class="sec"><h1>My buy box</h1><span class="muted">Tell us what you\'re looking for and we\'ll send you the right properties first.</span></div><form id="fBB" class="card" style="max-width:640px">' +
+      BB.map(function (b) { var v = bb[b[0]] == null ? '' : String(b[0] === 'BB Financing' ? String(bb[b[0]]).replace(/\s*\(.*\)$/, '') : bb[b[0]]);
+        if (b[2] === 'select') { var opts = b[3].slice(); if (v && opts.indexOf(v) < 0) opts.unshift(v); return '<label class="field"><span>' + esc(b[1]) + '</span><select name="' + esc(b[0]) + '"><option value="">Choose…</option>' + opts.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>'; }
+        if (b[2] === 'textarea') return '<label class="field"><span>' + esc(b[1]) + '</span><textarea name="' + esc(b[0]) + '" rows="3">' + esc(v) + '</textarea></label>';
+        return '<label class="field"><span>' + esc(b[1]) + '</span><input name="' + esc(b[0]) + '" type="number" min="0" step="any" value="' + esc(v) + '"></label>'; }).join('') +
+      '<button class="btn" type="submit">Save my buy box</button><div class="msg" id="bbMsg" role="status"></div></form>';
+  }
+  function vHelp() {
+    var me = S.data.me;
+    return '<div class="sec"><h1>Book a call</h1></div><div class="grid g2">' + Object.keys(CAL).map(function (k) { return '<div class="card"><h3>' + esc(CAL[k][0]) + '</h3><p class="small muted">' + esc(CAL[k][2]) + '</p><a class="btn" href="' + calUrl(k) + '" target="_blank" rel="noopener">Pick a time</a></div>'; }).join('') + '</div>' +
+      '<div class="card contact" style="margin-top:18px"><img src="assets/taylor-miller.jpg" alt=""><div><h3>Taylor Miller</h3><div class="small">Owner Broker, Legacy Invest</div><div class="small"><a href="tel:7313243126">731-324-3126</a> · <a href="mailto:Taylor@legacyinvest.net">Taylor@legacyinvest.net</a></div></div><div style="margin-left:auto"><button class="btn ghost" data-act="ask">Send a message</button></div></div>' +
+      (me.advisor && !/taylor miller/i.test(me.advisor) ? '<p class="small muted">Your advisor: ' + esc(me.advisor) + '</p>' : '');
+  }
+
+  /* ---------- actions ---------- */
+  function propOptions(sel) { return '<option value="">Not about a specific property</option>' + (S.data.properties || []).map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === sel ? ' selected' : '') + '>' + esc(x.address) + '</option>'; }).join(''); }
+  function openDlg(html) { $('dlgIn').innerHTML = html + '<div class="msg" id="dMsg" role="status"></div>'; $('dlg').showModal(); }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); S.tab = g.dataset.goto; render(); window.scrollTo(0, 0); return; }
+    var a = e.target.closest('[data-act]'); if (!a) return; e.preventDefault();
+    var act = a.dataset.act, prop = a.dataset.prop || '';
+    if (act === 'quote') openDlg('<h2>Insurance quote</h2><p class="small">We\'ll quote this property with multiple carriers through our Goosehead agency and email you the options.</p><form id="fReq" data-type="insurance"><label class="field"><span>Property</span><select name="prop">' + propOptions(prop) + '</select></label><label class="field"><span>Anything we should know? (current carrier, renewal date, coverage you want)</span><textarea name="message" rows="3"></textarea></label><div class="acts"><button class="btn gold" type="submit">Request my quote</button><a class="btn ghost" href="' + calUrl('insurance') + '" target="_blank" rel="noopener">Book a review instead</a><button class="btn ghost" type="button" data-close>Cancel</button></div></form>');
+    else if (act === 'ask') openDlg('<h2>Send us a message</h2><form id="fReq" data-type="question"><label class="field"><span>Property</span><select name="prop">' + propOptions(prop) + '</select></label><label class="field"><span>Message</span><textarea name="message" rows="5" required></textarea></label><div class="acts"><button class="btn" type="submit">Send</button><button class="btn ghost" type="button" data-close>Cancel</button></div></form>');
+    else if (act === 'interested') openDlg('<h2>I\'m interested</h2><p class="small">' + esc(a.dataset.listing) + '</p><form id="fReq" data-type="reserve" data-listing="' + esc(a.dataset.listing) + '"><label class="field"><span>Questions or timing (optional)</span><textarea name="message" rows="3"></textarea></label><div class="acts"><button class="btn" type="submit">Let Taylor know</button><button class="btn ghost" type="button" data-close>Cancel</button></div></form>');
+    else if (act === 'upload') openDlg('<h2>Upload a document</h2><form id="fUp"><label class="field"><span>What is it?</span><select name="label">' + ['Entity documents (Articles / Operating Agreement)', 'Insurance policy', 'Lender documents / pre-approval', 'Proof of funds', 'Photo ID', 'Other'].map(function (o) { return '<option' + (o === a.dataset.label ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label><label class="field"><span>Property</span><select name="prop">' + propOptions(prop) + '</select></label><label class="field"><span>File (PDF or photo, up to 20 MB)</span><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx" required></label><p class="small muted">Please don\'t upload documents showing a full Social Security number.</p><div class="acts"><button class="btn" type="submit">Upload</button><button class="btn ghost" type="button" data-close>Cancel</button></div></form>');
+  });
+  $('dlg').addEventListener('click', function (e) { if (e.target.closest('[data-close]') || e.target === $('dlg')) $('dlg').close(); });
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (f.id === 'fReq') {
+      e.preventDefault(); var fd = new FormData(f), btn = f.querySelector('[type=submit]'); btn.disabled = true; $('dMsg').textContent = 'Sending…';
+      var propId = fd.get('prop') || '';
+      call({ action: 'request', token: S.token, type: f.dataset.type, prop: propId, listing: f.dataset.listing || '', message: fd.get('message') || '' }).then(function (r) {
+        $('dMsg').className = 'msg ' + (r.ok ? 'ok' : 'bad'); $('dMsg').textContent = r.ok ? 'Sent. Taylor will get back to you shortly.' : (r.error || 'Something went wrong.');
+        if (r.ok) setTimeout(function () { $('dlg').close(); }, 1600); else btn.disabled = false;
+      }).catch(function () { btn.disabled = false; $('dMsg').className = 'msg bad'; $('dMsg').textContent = 'Something went wrong. Please try again.'; });
+    }
+    if (f.id === 'fUp') {
+      e.preventDefault(); var fd2 = new FormData(f), file = fd2.get('file');
+      if (!file || !file.size) return; if (file.size > 20 * 1024 * 1024) { $('dMsg').className = 'msg bad'; $('dMsg').textContent = 'That file is over 20 MB.'; return; }
+      var p = (S.data.properties || []).find(function (x) { return x.id === fd2.get('prop'); });
+      var body = new FormData(); body.append('token', S.token); body.append('label', fd2.get('label')); body.append('prop', p ? p.address : ''); body.append('file', file, file.name);
+      var b2 = f.querySelector('[type=submit]'); b2.disabled = true; $('dMsg').className = 'msg'; $('dMsg').textContent = 'Uploading…';
+      fetch(UP, { method: 'POST', body: body }).then(function (r) { return r.json(); }).then(function (r) {
+        $('dMsg').className = 'msg ' + (r.ok ? 'ok' : 'bad'); $('dMsg').textContent = r.ok ? 'Uploaded. Thank you!' : (r.error || 'Upload failed.');
+        if (r.ok) setTimeout(function () { $('dlg').close(); }, 1500); else b2.disabled = false;
+      }).catch(function () { b2.disabled = false; $('dMsg').className = 'msg bad'; $('dMsg').textContent = 'Upload failed. Please try again.'; });
+    }
+    if (f.id === 'fBB') {
+      e.preventDefault(); var fd3 = new FormData(f), bb = {}; BB.forEach(function (b) { bb[b[0]] = fd3.get(b[0]) || ''; });
+      var b3 = f.querySelector('[type=submit]'); b3.disabled = true; $('bbMsg').className = 'msg'; $('bbMsg').textContent = 'Saving…';
+      call({ action: 'buybox', token: S.token, buybox: bb }).then(function (r) {
+        b3.disabled = false; $('bbMsg').className = 'msg ' + (r.ok ? 'ok' : 'bad'); $('bbMsg').textContent = r.ok ? 'Saved. Your listings are now matched to this.' : (r.error || 'Could not save.');
+        if (r.ok) { Object.keys(bb).forEach(function (k) { if (bb[k]) S.data.buybox[k] = bb[k]; }); }
+      }).catch(function () { b3.disabled = false; $('bbMsg').className = 'msg bad'; $('bbMsg').textContent = 'Could not save. Please try again.'; });
+    }
+  });
+
+  if (S.token) start(); else { $('email').value = S.email; }
+})();
+</script>
+</body>
+</html>
