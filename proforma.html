@@ -686,7 +686,7 @@ function pfSubmitReserve() {
     statEl.textContent = statuses[Math.min(Math.floor(prog/22), statuses.length-1)];
   }, 1200);
 
-  fetch('https://legacyinvest.app.n8n.cloud/webhook/pandadoc-buyer-form', {
+  fetch('https://legacyinvest.app.n8n.cloud/webhook/crm-reserve-form', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

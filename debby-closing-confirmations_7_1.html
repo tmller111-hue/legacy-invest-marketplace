@@ -247,12 +247,12 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 </div>
 
 <script>
-const DATA_URL = 'https://legacyinvest.app.n8n.cloud/webhook/pipedrive-deals';
-const NOTE_URL = 'https://legacyinvest.app.n8n.cloud/webhook/pipedrive-note';
-const NOTES_URL = 'https://legacyinvest.app.n8n.cloud/webhook/pipedrive-notes';
-const EM_URL = 'https://legacyinvest.app.n8n.cloud/webhook/pipedrive-em';
-const FILES_URL = 'https://legacyinvest.app.n8n.cloud/webhook/pipedrive-files';
-const FILE_URL = 'https://legacyinvest.app.n8n.cloud/webhook/pipedrive-file';
+const DATA_URL = 'https://legacyinvest.app.n8n.cloud/webhook/crm-dash-deals';
+const NOTE_URL = 'https://legacyinvest.app.n8n.cloud/webhook/crm-dash-note';
+const NOTES_URL = 'https://legacyinvest.app.n8n.cloud/webhook/crm-dash-notes';
+const EM_URL = 'https://legacyinvest.app.n8n.cloud/webhook/crm-dash-em';
+const FILES_URL = 'https://legacyinvest.app.n8n.cloud/webhook/crm-dash-files';
+const FILE_URL = 'https://legacyinvest.app.n8n.cloud/webhook/crm-dash-file';
 const PIPELINE_ID = 3;
 
 
@@ -322,7 +322,7 @@ function renderCard(deal) {
 
   // Occupancy not set in Pipedrive — show nothing rather than guessing.
   const occUnknown = (vacant === null);
-  const VERIFY = 'Vacancy Status is not set in Pipedrive — verify before sending.';
+  const VERIFY = 'Vacancy Status is not set in the CRM — verify before sending.';
 
   // Rent-Credit → LIRM: vacant = guaranteed_rent × 2, rented = $0
   const rentCreditLIRM = vacant === true ? guaranteedRent * 2 : 0;
@@ -363,7 +363,7 @@ function renderCard(deal) {
         <div class="prorate-note">Closing ${fmtDate(deal.closing_date)} · ${daysRemaining} of ${daysInMonth} days × ${fmt$(Math.round(dailyRate))}/day (advertised rent)</div>
       </div>`;
   } else if (advertisedRent > 0 && vacant === false) {
-    prorateHTML = `<div class="prorate-section"><div class="prorate-title">Prorate Calculator</div><div class="prorate-note warn">Set closing date in Pipedrive to calculate prorate.</div></div>`;
+    prorateHTML = `<div class="prorate-section"><div class="prorate-title">Prorate Calculator</div><div class="prorate-note warn">Set closing date in the CRM to calculate prorate.</div></div>`;
   }
 
   let depositInstr;
@@ -459,11 +459,11 @@ function renderCard(deal) {
       <!-- NOTE SECTION -->
       <div class="note-section">
         <div class="note-section-header">
-          <span>📝 Post Note to Pipedrive Deal</span>
+          <span>📝 Post Note to the Deal</span>
           <span id="notesToggle-${idx}" style="font-size:10px;color:var(--blue);cursor:pointer;" onclick="loadNotes(${idx}, ${id})">Load recent notes</span>
         </div>
         <div class="note-body">
-          <textarea class="note-textarea" id="noteText-${idx}" placeholder="Type a note to post to this deal in Pipedrive…"></textarea>
+          <textarea class="note-textarea" id="noteText-${idx}" placeholder="Type a note to post to this deal in the CRM…"></textarea>
           <div class="note-footer">
             <span class="note-status" id="noteStatus-${idx}"></span>
             <button class="post-btn" onclick="postNote(${idx}, ${id})">Post Note</button>
@@ -517,7 +517,7 @@ async function postNote(idx, dealId) {
     });
     const data = await res.json();
     if (data.success) {
-      setStatus(statusEl, '✓ Note posted to Pipedrive', 'success');
+      setStatus(statusEl, '✓ Note posted to the CRM', 'success');
       document.getElementById('noteText-' + idx).value = '';
       setTimeout(() => loadNotes(idx, dealId), 500);
     } else {
@@ -747,11 +747,11 @@ function renderPurCard(deal) {
       <!-- NOTE SECTION -->
       <div class="note-section">
         <div class="note-section-header" style="cursor:pointer;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
-          <span>📝 Post Note to Pipedrive Deal</span>
+          <span>📝 Post Note to the Deal</span>
           <span id="purNotesToggle-${idx}" style="font-size:10px;color:var(--blue);cursor:pointer;" onclick="event.stopPropagation();loadNotes('pur'+${idx}, ${id})">Load recent notes</span>
         </div>
         <div class="note-body" style="display:none;">
-          <textarea class="note-textarea" id="purNoteText-${idx}" placeholder="Type a note to post to this deal in Pipedrive…"></textarea>
+          <textarea class="note-textarea" id="purNoteText-${idx}" placeholder="Type a note to post to this deal in the CRM…"></textarea>
           <div class="note-footer">
             <span class="note-status" id="purNoteStatus-${idx}"></span>
             <button class="post-btn" onclick="postNoteById('purNoteText-${idx}', 'purNoteStatus-${idx}', ${id}, 'pur'+${idx})">Post Note</button>
