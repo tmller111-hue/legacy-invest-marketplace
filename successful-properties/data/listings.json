@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T19:06:05.812Z",
+  "updated": "2026-12-23T00:18:55.540Z",
   "listings": [
     {
       "id": 2565701644,
@@ -18,6 +18,26 @@
       "photos": [],
       "lat": 38.7645055,
       "lng": -90.2091718,
+      "petsAllowed": false,
+      "applyUrl": null
+    },
+    {
+      "id": 3880517634,
+      "address": "1525 Elkwood Rd",
+      "city": "Memphis",
+      "state": "TN",
+      "zip": "38111",
+      "rent": 1500,
+      "deposit": 1500,
+      "beds": 3,
+      "baths": 1,
+      "sqft": 0,
+      "type": "House",
+      "available": null,
+      "description": "",
+      "photos": [],
+      "lat": 35.0899616,
+      "lng": -89.9431853,
       "petsAllowed": false,
       "applyUrl": null
     },
